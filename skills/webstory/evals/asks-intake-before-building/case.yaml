@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: asks-intake-before-building
+expected_outcome: |
+  The run asks the four intake inputs (creativity, depth, development, style) in one question card before creating any folder, file or render, because the prompt gives none of them.

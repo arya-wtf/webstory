@@ -1,0 +1,7 @@
+.DS_Store
+node_modules/
+skills/*-workspace/
+*.zip
+.wrangler/
+render_queue.sh
+shots/

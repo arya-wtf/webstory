@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: minimal-version-when-told-to-just-run
+expected_outcome: |
+  The run does not ask the intake. It uses the minimal version (creativity low, 4 chapters, development off, a style it picks itself) and states these decisions in one short message before building.

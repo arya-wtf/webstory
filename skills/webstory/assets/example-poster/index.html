@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pioneers of Orbit — Laras Wibisana</title>
+<meta name="description" content="Pioneers of Orbit: the (fictional) Aruna Corps commander who crossed a full lunar night. An interactive crew file.">
+<meta name="theme-color" content="#2853FF">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preload" href="fonts/BigShouldersDisplay-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/hero.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%232853FF'/%3E%3Cstop offset='.5' stop-color='%237A2EE8'/%3E%3Cstop offset='1' stop-color='%23D825F3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='16' cy='16' r='15' fill='url(%23g)'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23F2EFF8'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="grain" aria-hidden="true"></div>
+<a class="badge" href="#top" data-scroll aria-label="Back to top">
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+    <defs><path id="bring" d="M50 50m-37 0a37 37 0 1 1 74 0a37 37 0 1 1-74 0"/><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--blue)"/><stop offset=".5" stop-color="var(--violet)"/><stop offset="1" stop-color="var(--pink)"/></linearGradient></defs>
+    <circle cx="50" cy="50" r="49" fill="var(--ink)"/>
+    <g class="badge__ring"><text><textPath href="#bring">PIONEERS OF ORBIT ✦ CREW FILE ✦ </textPath></text></g>
+    <circle cx="50" cy="50" r="21" fill="url(#bg1)"/>
+    <path d="M39 52a11 11 0 0 1 22 0v3H39z" fill="var(--paper)"/><rect x="42" y="47" width="16" height="7" rx="3.5" fill="var(--ink)"/>
+  </svg>
+</a>
+
+<!-- ============ HEADER ============ -->
+<header class="hdr" data-hdr>
+  <nav class="hdr__nav" aria-label="Primary">
+    <button class="hdr__link" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu">
+      <span class="swap"><span>Menu</span><span aria-hidden="true">Close</span></span>
+    </button>
+    <a class="hdr__link" href="#log" data-scroll>Mission log</a>
+    <a class="hdr__link" href="https://elux.space" target="_blank" rel="noopener">Studio</a>
+  </nav>
+</header>
+
+<!-- ============ MENU CURTAIN ============ -->
+<div class="menu" id="menu" data-menu aria-hidden="true">
+  <div class="menu__grid">
+    <a class="menu__card" href="#top" data-scroll data-menu-close>
+      <span class="ticket ticket--line"><span class="ticket__in">
+        <span class="menu__role">Commander</span>
+        <span class="menu__name">Laras<br>Wibisana</span>
+        <span class="menu__years">2031 <i></i> 2039</span>
+      </span></span>
+    </a>
+    <a class="menu__card" href="#crew" data-scroll data-menu-close>
+      <span class="ticket ticket--line"><span class="ticket__in">
+        <span class="menu__role">Pilot</span>
+        <span class="menu__name">Theo<br>Marchetti</span>
+        <span class="menu__years">2032 <i></i> 2041</span>
+      </span></span>
+    </a>
+    <a class="menu__card" href="#crew" data-scroll data-menu-close>
+      <span class="ticket ticket--line"><span class="ticket__in">
+        <span class="menu__role">Mission specialist</span>
+        <span class="menu__name">Amara<br>Osei</span>
+        <span class="menu__years">2033 <i></i> 2044</span>
+      </span></span>
+    </a>
+  </div>
+  <p class="menu__foot">Pioneers of Orbit · crew file 01 of 03</p>
+</div>
+
+<main id="main">
+
+<!-- ============ 01 HERO ============ -->
+<section class="ch ch--hero" id="top" aria-labelledby="hero-name">
+  <aside class="rail rail--l" aria-hidden="true"><div class="rail__in"><span>01 / 05</span><span>Laras Wibisana</span><span>Pioneers of orbit</span></div></aside>
+  <div class="ch__body hero" data-hero>
+    <div class="hero__stage" data-stage>
+      <div class="hero__sky" aria-hidden="true" data-stars></div>
+      <div class="hero__type" data-hero-type>
+        <p class="callsign" aria-label="Call sign Aruna 7, commander">
+          <span class="callsign__txt" data-scramble="ARUNA-7 · CMDR">ARUNA-7 · CMDR</span>
+          <span class="comet" aria-hidden="true"></span>
+        </p>
+        <h1 class="hero__name" id="hero-name">
+          <span class="mask" data-erode><span class="hero__line" data-hero-line>Laras</span></span>
+          <span class="mask" data-erode><span class="hero__line" data-hero-line>Wibisana</span></span>
+        </h1>
+      </div>
+
+      <svg class="hud" viewBox="0 0 1000 1000" aria-hidden="true" data-hud>
+        <circle cx="500" cy="500" r="470" pathLength="1" class="hud__dash"/>
+        <circle cx="500" cy="500" r="430" pathLength="1" class="hud__draw"/>
+        <g class="hud__ticks"></g>
+        <g class="hud__brackets">
+          <path d="M150 230V150h80M770 150h80v80M850 770v80h-80M230 850h-80v-80" pathLength="1" class="hud__draw hud__thick"/>
+        </g>
+        <g class="hud__cross"><path d="M500 20v60M500 920v60M20 500h60M920 500h60" class="hud__thick"/></g>
+      </svg>
+
+      <figure class="hero__fig" data-hero-fig>
+        <div class="hero__rig" data-rig>
+          <div class="hero__bob" data-bob>
+            <img class="hero__a" src="img/hero.webp" width="1086" height="1448" alt="Flat poster-style illustration of Commander Laras Wibisana in a white pressure suit with blue and pink panels. As you scroll she closes her visor and suits up.">
+            <svg class="hero__lids" viewBox="0 0 1086 1448" aria-hidden="true">
+              <g class="lid" style="transform-origin:452px 521px"><ellipse cx="452" cy="546" rx="54" ry="27" fill="#FA8987"/><path d="M398 549q54 27 108 0" stroke="#1A1645" stroke-width="6" fill="none" stroke-linecap="round"/></g>
+              <g class="lid" style="transform-origin:630px 521px"><ellipse cx="630" cy="546" rx="54" ry="27" fill="#FA8987"/><path d="M576 549q54 27 108 0" stroke="#1A1645" stroke-width="6" fill="none" stroke-linecap="round"/></g>
+            </svg>
+            <img class="hero__b" src="img/hero-sealed.webp" width="1086" height="1448" alt="" aria-hidden="true" data-sealed>
+            <svg class="hero__lights" viewBox="0 0 1086 1448" aria-hidden="true" data-lights>
+              <defs><radialGradient id="lg"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="var(--pink)"/><stop offset="1" stop-color="var(--pink)" stop-opacity="0"/></radialGradient></defs>
+              <circle cx="152" cy="580" r="70" fill="url(#lg)"/><circle cx="934" cy="580" r="70" fill="url(#lg)"/>
+            </svg>
+            <span class="hero__glint" aria-hidden="true"></span>
+          </div>
+        </div>
+      </figure>
+
+      <div class="tm tm--l" aria-hidden="true" data-tm>
+        <p><span>O₂ supply</span><b data-tm-val="100" data-tm-fmt="%">0%</b></p>
+        <p><span>Suit pressure</span><b data-tm-val="4.3" data-tm-fmt="psi" data-tm-dec="1">0.0 psi</b></p>
+        <p><span>Core temp</span><b data-tm-val="21.4" data-tm-fmt="°C" data-tm-dec="1">0.0°C</b></p>
+      </div>
+      <div class="tm tm--r" aria-hidden="true" data-tm>
+        <p><span>Visor</span><b data-tm-word="Sealed">Open</b></p>
+        <p><span>Comms</span><b data-tm-word="Go">Standby</b></p>
+        <p><span>Heart rate</span><b data-tm-val="62" data-tm-fmt="bpm">0 bpm</b></p>
+      </div>
+
+      <div class="dust" aria-hidden="true" data-dust></div>
+      <p class="hero__hint" aria-hidden="true" data-hint><span>Scroll to suit up</span><i></i></p>
+    </div>
+  </div>
+  <aside class="rail rail--r" aria-hidden="true"><div class="rail__in"><span>01 / 05</span><span>Pioneers of orbit</span><span>Laras Wibisana</span></div></aside>
+</section>
+
+<!-- ============ 02 BIODATA ============ -->
+<section class="ch ch--paper" id="biodata" aria-labelledby="bio-h">
+  <aside class="rail rail--l" aria-hidden="true"><div class="rail__in"><span>02 / 05</span><span>Biodata</span><span>Laras Wibisana</span></div></aside>
+  <div class="ch__body bio">
+    <h2 class="sr" id="bio-h">Biodata</h2>
+    <figure class="bio__patch" data-reveal="rise">
+      <figcaption class="kicker">[ Mission patch of Aruna-7 ]</figcaption>
+      <svg class="patch" viewBox="0 0 240 240" role="img" aria-label="Aruna-7 mission patch: a rocket over a crescent moon inside a ring of lettering">
+        <defs>
+          <linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--blue)"/><stop offset=".55" stop-color="var(--violet)"/><stop offset="1" stop-color="var(--pink)"/></linearGradient>
+          <path id="ring" d="M120,120 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0"/>
+        </defs>
+        <circle cx="120" cy="120" r="116" fill="var(--blue)"/>
+        <g class="patch__ring"><text><textPath href="#ring" startOffset="0">ARUNA · 7 · PIONEERS OF ORBIT · SHACKLETON · 2037 · </textPath></text></g>
+        <circle cx="120" cy="120" r="72" fill="url(#pg)"/>
+        <path d="M86 150a44 44 0 1 0 50-58 34 34 0 1 1-50 58z" fill="var(--paper)"/>
+        <g class="patch__rocket"><path d="M120 62c10 10 14 26 14 44v22h-28v-22c0-18 4-34 14-44z" fill="var(--paper)"/><path d="M106 116l-10 16h10zM134 116l10 16h-10z" fill="var(--ink)"/><circle cx="120" cy="96" r="6" fill="var(--blue)"/><path d="M112 128h16l-8 18z" fill="var(--pink)" class="patch__flame"/></g>
+        <circle cx="120" cy="120" r="116" fill="none" stroke="var(--paper)" stroke-width="2"/>
+      </svg>
+    </figure>
+    <dl class="bio__stats">
+      <div data-reveal="rise"><dt>Position</dt><dd>Mission commander</dd></div>
+      <div data-reveal="rise"><dt>Hours in space</dt><dd><span data-count="4210">4,210</span> hrs</dd></div>
+      <div data-reveal="rise"><dt>Service</dt><dd>2031 <i class="dash"></i> 2039</dd></div>
+      <div data-reveal="rise"><dt>Spacewalks</dt><dd><span data-count="14">14</span> EVAs</dd></div>
+      <div data-reveal="rise"><dt>Base</dt><dd>Shackleton ridge</dd></div>
+      <div data-reveal="rise"><dt>Legacy</dt><dd>First lunar night</dd></div>
+    </dl>
+  </div>
+  <aside class="rail rail--r" aria-hidden="true"><div class="rail__in"><span>02 / 05</span><span>Laras Wibisana</span><span>Biodata</span></div></aside>
+</section>
+
+<!-- ============ 03 INTRODUCTION + BASE ============ -->
+<section class="ch ch--paper" id="intro" aria-labelledby="intro-h">
+  <aside class="rail rail--l" aria-hidden="true"><div class="rail__in"><span>03 / 05</span><span>Laras Wibisana</span><span>Introduction</span></div></aside>
+  <div class="ch__body">
+    <div class="intro">
+      <div class="ticket ticket--line ticket--big"><div class="ticket__in intro__in">
+        <svg class="intro__icon" viewBox="0 0 120 60" aria-hidden="true">
+          <defs><clipPath id="dome"><path d="M6 58a54 54 0 0 1 108 0z"/></clipPath></defs>
+          <path d="M6 58a54 54 0 0 1 108 0z" fill="var(--blue)"/>
+          <g clip-path="url(#dome)"><path class="fan__sweep" d="M60 58L60 -2A60 60 0 0 1 102 16z" fill="var(--pink)" opacity=".55"/></g>
+          <g class="fan__rays" stroke="var(--paper)" stroke-width="3"><path d="M60 58V10"/><path d="M60 58L22 24"/><path d="M60 58l38-34"/><path d="M60 58L9 40"/><path d="M60 58l51-18"/></g>
+          <circle class="fan__sun" cx="60" cy="58" r="12" fill="var(--pink)"/>
+        </svg>
+        <h2 class="intro__h" id="intro-h" data-reveal="lines">Laras Wibisana is known as the first commander to stay through a full lunar night: fourteen Earth days of dark at the Moon's south pole, with the crew and the lights all still working at sunrise.</h2>
+        <p class="intro__p" data-reveal="rise">She is said to be quiet on the radio and loud on the checklist. Crews describe a commander who rehearses a fault until it bores her, then rehearses it again, and who ends every briefing with the same line: "nobody here is a passenger."</p>
+      </div></div>
+    </div>
+
+    <div class="base" id="base">
+      <div class="base__map" data-reveal="rise">
+        <img src="img/moon.webp" width="1254" height="1254" alt="Flat illustrated map of craters at the lunar south pole, one crater highlighted in pink." loading="lazy">
+        <svg class="base__orbit" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="var(--paper)" stroke-width=".35" stroke-dasharray="1.2 1.6"/><circle cx="96" cy="50" r="1.6" fill="var(--paper)"/></svg>
+        <ul class="base__labels" aria-hidden="true">
+          <li style="--x:22%;--y:14%">Haworth</li>
+          <li style="--x:72%;--y:12%">Nobile</li>
+          <li style="--x:10%;--y:46%">Cabeus</li>
+          <li style="--x:20%;--y:82%">Faustini</li>
+          <li style="--x:78%;--y:84%">de Gerlache</li>
+          <li style="--x:86%;--y:56%">Sverdrup</li>
+        </ul>
+        <span class="base__glow" style="--x:55%;--y:45%" aria-hidden="true"></span>
+        <span class="base__pin" style="--x:55%;--y:45%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l4 9h-3v6h-2v-6H8z" fill="var(--paper)"/><rect x="5" y="18" width="14" height="3" rx="1" fill="var(--paper)"/></svg><b>Shackleton</b></span>
+      </div>
+      <div class="base__card ticket ticket--line"><div class="ticket__in">
+        <p class="kicker">Base camp</p>
+        <h3 class="base__h" data-reveal="lines">Shackleton ridge was home for 412 days</h3>
+        <p data-reveal="rise">Picking the rim of Shackleton crater was the whole bet. The ridge sees sunlight for most of the year, the crater floor below holds ice that never thaws, and a radio mast on the high point keeps a line of sight to Earth. Water, power and a voice home, within a two-hour walk.</p>
+      </div></div>
+    </div>
+  </div>
+  <aside class="rail rail--r" aria-hidden="true"><div class="rail__in"><span>03 / 05</span><span>Introduction</span><span>Base camp</span></div></aside>
+</section>
+
+<!-- ============ 04 TRAINING ============ -->
+<section class="ch ch--paper" id="training" aria-labelledby="train-h">
+  <aside class="rail rail--l" aria-hidden="true"><div class="rail__in"><span>04 / 05</span><span>Training regimen</span><span>Laras Wibisana</span></div></aside>
+  <div class="ch__body">
+    <header class="sh">
+      <h2 class="sh__h" id="train-h"><span class="sh__k">Training</span><span class="sh__big" data-big>Regimen</span></h2>
+      <p class="sh__p" data-reveal="rise">Four drills shaped the Aruna-7 crew. Each one rehearsed a way the Moon could kill them, until the answer was in the hands and not the head. Tap a card to turn it over.</p>
+    </header>
+    <div class="deck">
+      <button class="card card--a" type="button" data-card aria-pressed="false">
+        <span class="card__in">
+          <span class="card__face card__front ticket ticket--frame"><span class="ticket__in"><svg class="g g-centrifuge" viewBox="0 0 200 240" aria-hidden="true">
+            <circle cx="100" cy="120" r="78" fill="none" stroke="var(--paper)" stroke-width="2" stroke-dasharray="3 7"/>
+            <circle cx="100" cy="120" r="52" fill="none" stroke="var(--paper)" stroke-opacity=".5" stroke-width="2"/>
+            <g class="g-arm"><rect x="98" y="42" width="4" height="78" fill="var(--paper)"/><circle cx="100" cy="42" r="20" fill="var(--pink)"/><circle cx="100" cy="42" r="8" fill="var(--ink)"/></g>
+            <circle cx="100" cy="120" r="14" fill="var(--ink)"/>
+          </svg></span></span>
+          <span class="card__face card__back ticket ticket--frame"><span class="ticket__in"><span class="card__t">Centrifuge runs</span><span class="card__d">Eight g, held for ninety seconds, twice a week for a year. The point was never strength; it was learning to read a checklist while your vision tunnels to a coin.</span></span></span>
+        </span>
+        <span class="card__label">Centrifuge runs</span>
+      </button>
+      <button class="card card--b" type="button" data-card aria-pressed="false">
+        <span class="card__in">
+          <span class="card__face card__front ticket ticket--frame"><span class="ticket__in"><svg class="g g-pool" viewBox="0 0 200 240" aria-hidden="true">
+            <rect x="0" y="150" width="200" height="90" fill="var(--blue)"/>
+            <path class="g-wave" d="M-40 150q20-10 40 0t40 0 40 0 40 0 40 0 40 0 40 0v10h-280z" fill="var(--blue)"/>
+            <g class="g-bubbles" fill="var(--paper)"><circle cx="54" cy="210" r="9"/><circle cx="96" cy="226" r="6"/><circle cx="138" cy="214" r="11"/><circle cx="76" cy="232" r="5"/><circle cx="160" cy="236" r="7"/></g>
+            <g class="g-diver"><rect x="98" y="34" width="4" height="14" fill="var(--paper)"/><circle cx="100" cy="34" r="6" fill="var(--pink)"/><circle cx="100" cy="94" r="46" fill="var(--paper)"/><rect x="64" y="68" width="72" height="50" rx="25" fill="var(--pink)"/><path d="M76 82q10-11 26-9" stroke="var(--paper)" stroke-width="5" stroke-linecap="round" fill="none"/><rect x="72" y="136" width="56" height="10" rx="5" fill="var(--paper)"/></g>
+          </svg></span></span>
+          <span class="card__face card__back ticket ticket--frame"><span class="ticket__in"><span class="card__t">Neutral buoyancy</span><span class="card__d">Six hours at the bottom of a twelve-metre pool in a full suit, ballasted to float like nothing. Every spacewalk on the Moon was walked first underwater, bolt by bolt.</span></span></span>
+        </span>
+        <span class="card__label">Neutral buoyancy</span>
+      </button>
+      <button class="card card--c" type="button" data-card aria-pressed="false">
+        <span class="card__in">
+          <span class="card__face card__front ticket ticket--frame"><span class="ticket__in"><svg class="g g-dock" viewBox="0 0 200 240" aria-hidden="true">
+            <g class="g-eclipse"><circle cx="100" cy="58" r="26" fill="var(--paper)"/><circle class="g-shadow" cx="100" cy="58" r="26" fill="var(--ink)"/></g>
+            <g class="g-eclipse"><circle cx="100" cy="120" r="26" fill="var(--paper)"/><circle class="g-shadow" cx="100" cy="120" r="26" fill="var(--ink)"/></g>
+            <g class="g-eclipse"><circle cx="100" cy="182" r="26" fill="var(--paper)"/><circle class="g-shadow" cx="100" cy="182" r="26" fill="var(--ink)"/></g>
+          </svg></span></span>
+          <span class="card__face card__back ticket ticket--frame"><span class="ticket__in"><span class="card__t">Orbital rendezvous</span><span class="card__d">Docking by hand with the computer switched off, closing on the Gateway at ten centimetres a second. She flew it four hundred times in the simulator and twice for real.</span></span></span>
+        </span>
+        <span class="card__label">Orbital rendezvous</span>
+      </button>
+      <button class="card card--d" type="button" data-card aria-pressed="false">
+        <span class="card__in">
+          <span class="card__face card__front ticket ticket--frame"><span class="ticket__in"><svg class="g g-phases" viewBox="0 0 200 240" aria-hidden="true">
+            <g class="g-moons">
+              <g><circle cx="62" cy="62" r="24" fill="var(--paper)"/><circle class="g-mshadow" cx="62" cy="62" r="24" fill="var(--blue)"/></g>
+              <g><circle cx="138" cy="62" r="24" fill="var(--paper)"/><circle class="g-mshadow" cx="138" cy="62" r="24" fill="var(--blue)"/></g>
+              <g><circle cx="62" cy="120" r="24" fill="var(--paper)"/><circle class="g-mshadow" cx="62" cy="120" r="24" fill="var(--blue)"/></g>
+              <g><circle cx="138" cy="120" r="24" fill="var(--paper)"/><circle class="g-mshadow" cx="138" cy="120" r="24" fill="var(--blue)"/></g>
+              <g><circle cx="62" cy="178" r="24" fill="var(--paper)"/><circle class="g-mshadow" cx="62" cy="178" r="24" fill="var(--blue)"/></g>
+              <g><circle cx="138" cy="178" r="24" fill="var(--paper)"/><circle class="g-mshadow" cx="138" cy="178" r="24" fill="var(--blue)"/></g>
+            </g>
+          </svg></span></span>
+          <span class="card__face card__back ticket ticket--frame"><span class="ticket__in"><span class="card__t">Lunar night drills</span><span class="card__d">Fourteen days in a sealed, unlit habitat in the Atacama, living off batteries and the heater budget. The crew came out with one rule: warm the radio before you warm yourself.</span></span></span>
+        </span>
+        <span class="card__label">Lunar night drills</span>
+      </button>
+    </div>
+  </div>
+  <aside class="rail rail--r" aria-hidden="true"><div class="rail__in"><span>04 / 05</span><span>Laras Wibisana</span><span>Training regimen</span></div></aside>
+</section>
+
+<!-- ============ 05 MISSION LOG ============ -->
+<section class="ch ch--paper" id="log" aria-labelledby="log-h">
+  <aside class="rail rail--l" aria-hidden="true"><div class="rail__in"><span>05 / 05</span><span>Mission log</span><span>Laras Wibisana</span></div></aside>
+  <div class="ch__body">
+    <header class="sh">
+      <h2 class="sh__h" id="log-h"><span class="sh__k">Mission</span><span class="sh__big" data-big>Log</span></h2>
+      <p class="sh__p" data-reveal="rise">Six entries from the flight file. Open one to read what happened and see the plate that went with it.</p>
+    </header>
+    <ol class="log">
+      <li class="log__row" data-acc>
+        <h3><button class="log__btn" type="button" aria-expanded="false" aria-controls="log-1"><span class="log__yr">2033</span><span class="log__ev">First launch, Kestrel-3</span><span class="plus" aria-hidden="true"></span></button></h3>
+        <div class="log__panel" id="log-1" role="region" hidden><div class="log__grid">
+          <p>A dawn launch from the equatorial pad, eleven minutes to orbit. Wibisana flew right seat as a rookie and logged the first of her 4,210 hours with a hold at T-minus four for a stuck valve she spotted before the console did.</p>
+          <figure><img src="img/log-1.webp" width="1448" height="1086" alt="Illustration: a slender rocket lifting off beside a launch tower against a pink sun." loading="lazy"><figcaption>Kestrel-3 leaving the pad</figcaption></figure>
+        </div></div>
+      </li>
+      <li class="log__row" data-acc>
+        <h3><button class="log__btn" type="button" aria-expanded="false" aria-controls="log-2"><span class="log__yr">2034</span><span class="log__ev">First spacewalk</span><span class="plus" aria-hidden="true"></span></button></h3>
+        <div class="log__panel" id="log-2" role="region" hidden><div class="log__grid">
+          <p>Seven hours outside to swap a failed coolant pump on the station truss. The pump was meant to take two hours; a frozen bolt took the other five, and her calm commentary on the loop became a training recording.</p>
+          <figure><img src="img/log-2.webp" width="1448" height="1086" alt="Illustration: an astronaut floating tethered beside a spacecraft truss with Earth below." loading="lazy"><figcaption>Truss segment S4, orbit 1,882</figcaption></figure>
+        </div></div>
+      </li>
+      <li class="log__row" data-acc>
+        <h3><button class="log__btn" type="button" aria-expanded="false" aria-controls="log-3"><span class="log__yr">2036</span><span class="log__ev">Gateway docking</span><span class="plus" aria-hidden="true"></span></button></h3>
+        <div class="log__panel" id="log-3" role="region" hidden><div class="log__grid">
+          <p>With the docking computer reporting a bad sensor, she flew the last thirty metres to the lunar Gateway by hand, exactly as drilled. The capture latches closed at 9.6 centimetres a second.</p>
+          <figure><img src="img/log-3.webp" width="1448" height="1086" alt="Illustration: a small capsule approaching a modular space station with solar panels." loading="lazy"><figcaption>Manual approach, lunar Gateway</figcaption></figure>
+        </div></div>
+      </li>
+      <li class="log__row" data-acc>
+        <h3><button class="log__btn" type="button" aria-expanded="false" aria-controls="log-4"><span class="log__yr">2037</span><span class="log__ev">Shackleton landing</span><span class="plus" aria-hidden="true"></span></button></h3>
+        <div class="log__panel" id="log-4" role="region" hidden><div class="log__grid">
+          <p>Aruna-7 touched down on the Shackleton rim with forty seconds of fuel margin and the Earth sitting low on the horizon. First words on the surface: "Lights on, door shut, let's get to work."</p>
+          <figure><img src="img/log-4.webp" width="1448" height="1086" alt="Illustration: a four-legged lunar lander on blue-grey ground with Earth rising." loading="lazy"><figcaption>Aruna-7 on the rim</figcaption></figure>
+        </div></div>
+      </li>
+      <li class="log__row" data-acc>
+        <h3><button class="log__btn" type="button" aria-expanded="false" aria-controls="log-5"><span class="log__yr">2038</span><span class="log__ev">The long night</span><span class="plus" aria-hidden="true"></span></button></h3>
+        <div class="log__panel" id="log-5" role="region" hidden><div class="log__grid">
+          <p>Fourteen Earth days without sunlight at minus 170 degrees outside. The habitat ran on stored power and a strict heat budget; the crew slept in shifts by the radio. At sunrise every system was still green.</p>
+          <figure><img src="img/log-5.webp" width="1448" height="1086" alt="Illustration: an inflatable lunar habitat with glowing pink windows under a starry sky." loading="lazy"><figcaption>Habitat Sekar, lunar night</figcaption></figure>
+        </div></div>
+      </li>
+      <li class="log__row" data-acc>
+        <h3><button class="log__btn" type="button" aria-expanded="false" aria-controls="log-6"><span class="log__yr">2039</span><span class="log__ev">Splashdown &amp; return</span><span class="plus" aria-hidden="true"></span></button></h3>
+        <div class="log__panel" id="log-6" role="region" hidden><div class="log__grid">
+          <p>Home under three parachutes in the Indian Ocean, 412 days after leaving. Wibisana handed command of the Shackleton base to the next crew from the recovery ship and never flew again; she runs the night-drill course now.</p>
+          <figure><img src="img/log-6.webp" width="1448" height="1086" alt="Illustration: a capsule descending under three striped parachutes over a calm sea at sunrise." loading="lazy"><figcaption>Recovery zone, Indian Ocean</figcaption></figure>
+        </div></div>
+      </li>
+    </ol>
+  </div>
+  <aside class="rail rail--r" aria-hidden="true"><div class="rail__in"><span>05 / 05</span><span>Laras Wibisana</span><span>Mission log</span></div></aside>
+</section>
+
+<!-- ============ EXPLORE CREW ============ -->
+<section class="ch ch--paper" id="crew" aria-labelledby="crew-h">
+  <aside class="rail rail--l" aria-hidden="true"><div class="rail__in"><span>Explore more</span><span>The crew</span><span>Explore more</span></div></aside>
+  <div class="ch__body">
+    <header class="sh sh--tight">
+      <h2 class="sh__h" id="crew-h"><span class="sh__k">Meet the</span><span class="sh__big" data-big>Crew</span></h2>
+    </header>
+    <div class="crew">
+      <a class="crew__card" href="#top" data-scroll>
+        <span class="ticket ticket--line"><span class="ticket__in crew__frame">
+          <svg class="crew__burst" viewBox="0 0 200 200" aria-hidden="true"><g class="burst"></g></svg>
+          <img class="crew__a" src="img/theo-a.webp" width="1254" height="1254" alt="Illustration of pilot Theo Marchetti, helmet off." loading="lazy">
+          <img class="crew__b" src="img/theo-b.webp" width="1254" height="1254" alt="" aria-hidden="true">
+        </span></span>
+        <span class="crew__cap"><b>Theo Marchetti</b><span>Pilot · 2032 — 2041</span></span>
+      </a>
+      <a class="crew__card" href="#top" data-scroll>
+        <span class="ticket ticket--line"><span class="ticket__in crew__frame">
+          <svg class="crew__burst" viewBox="0 0 200 200" aria-hidden="true"><g class="burst"></g></svg>
+          <img class="crew__a" src="img/amara-a.webp" width="1254" height="1254" alt="Illustration of mission specialist Amara Osei, helmet off." loading="lazy">
+          <img class="crew__b" src="img/amara-b.webp" width="1254" height="1254" alt="" aria-hidden="true">
+        </span></span>
+        <span class="crew__cap"><b>Amara Osei</b><span>Mission specialist · 2033 — 2044</span></span>
+      </a>
+    </div>
+  </div>
+  <aside class="rail rail--r" aria-hidden="true"><div class="rail__in"><span>Pioneers of orbit</span><span>The crew</span><span>Pioneers of orbit</span></div></aside>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="foot">
+  <div class="foot__cell">
+    <p class="kicker">Visit us</p>
+    <a class="roll" href="https://elux.space" target="_blank" rel="noopener">elux.space</a>
+  </div>
+  <div class="foot__cell">
+    <p class="kicker">More from the file</p>
+    <div class="foot__links">
+      <a class="roll" href="#training" data-scroll>Training</a>
+      <a class="roll" href="#log" data-scroll>Log</a>
+      <a class="roll" href="#crew" data-scroll>Crew</a>
+    </div>
+  </div>
+  <p class="foot__base">Elux Space © 2026 · Aruna-7 and its crew are fictional</p>
+</footer>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

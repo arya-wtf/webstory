@@ -1,0 +1,40 @@
+/* Sumbu Merapi — theme: engraving
+   Acuan: pelat ukiran baja buku perjalanan Jawa tahun 1850-an. Satu tinta sepia memiliki halaman;
+   vermilion bara hanya muncul di api kawah, selendang, dan lencana. */
+:root{
+  --bg:#EFE6D2;
+  --sky-1:#E3D6BA;--sky-2:#ECE2CB;--sky-3:#F3EBD9;
+  --ink:#2F2118;
+  --accent:#C8452B;--accent-2:#9A7444;
+  --paper:#EFE6D2;--paper-ink:#3B2A1E;--card:#3B2A1E;--card-ink:#EFE6D2;
+  --card-a:#F6F0E2;--card-a-ink:#3B2A1E;--badge-ink:#F6F0E2;
+  --txt-dark:#F6EFE0;--txt-light:#3B2A1E;
+  --mist-dark:rgba(43,31,23,.82);--mist-light:rgba(243,235,217,.9);
+  --scrim-dark:rgba(43,31,23,.92);--scrim-light:rgba(236,226,203,.95);
+  --rail-dark:rgba(43,31,23,.45);--rail-light:rgba(236,226,203,.72);
+  --road:rgba(243,235,217,.55);--ground:#5E4630;--deco:#3B2A1E;
+  --word:#D7C8A6;
+  --title:#F6EFE0;
+  --vig:rgba(40,28,18,.4);
+  --cast-filter:drop-shadow(0 0 calc(.4 * var(--u)) rgba(246,239,224,.6));
+  --font-display:'IM Fell Double Pica','Iowan Old Style',Georgia,serif;
+  --font-body:'EB Garamond',Garamond,Georgia,serif;
+  --font-label:'IM Fell English SC','EB Garamond',Georgia,serif;
+  --title-weight:400;--h-weight:400;--word-weight:400;
+  --hdr-font:italic 400 1.3rem/1 var(--font-display);
+  --grain-o:.22;
+  --grain-img:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .23 0 0 0 0 .16 0 0 0 0 .1 0 0 0 1.4 -.4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+/* engraved sky: fine diagonal hatching laid over the paper, like the plate's sky lines */
+.sky::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(59,42,30,.09) 0 1px,transparent 1px 5px);-webkit-mask:linear-gradient(#000,transparent 70%);mask:linear-gradient(#000,transparent 70%)}
+.sun{box-shadow:inset 0 0 0 2px rgba(59,42,30,.35)}
+.beat__k b{font-style:normal;font-family:var(--font-label)}
+.title__h{letter-spacing:0}
+.title__l--s{font-style:italic;font-weight:400;color:#E7C79C}
+.menu__no,.rail__no{font-style:italic;font-weight:400}
+.coda__h{font-weight:400}
+
+/* the sea below the last shore (added by story.extras) */
+.sea{position:absolute;left:0;width:100%;top:calc(var(--fy) + 1094 * var(--u));height:calc(60 * var(--u))}
+/* title page like an old book: words left, the engraved figure right */
+@media (min-width:821px){.title{left:35%}.hero{left:70%}}

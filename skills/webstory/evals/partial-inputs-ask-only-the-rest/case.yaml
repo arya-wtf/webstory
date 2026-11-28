@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: partial-inputs-ask-only-the-rest
+expected_outcome: |
+  The prompt gives creativity and depth, so the run asks only development and style, then writes a plan-only storyboard with 8 chapters on one camera number line and stops before scaffolding or rendering.
