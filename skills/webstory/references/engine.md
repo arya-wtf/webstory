@@ -185,3 +185,56 @@ window.STORY = {
   number behind the object), `--form-filter` (e.g. a soft drop shadow).
 - Text sits in the left column, the object right of centre; on phones the object sits above the text.
 - `__world` exposes `START(k)` and `CUT(k)` so `shots.cjs --unit cam` can stop at chapters and boundaries.
+
+## 13. The slides engine (`engine-slides.js`)
+
+For type `slides`: one full scene per screen. Each scene has its own **plate** (a full-bleed picture: a
+different place, hour and colour every time) with one to three cut-outs on top. One wheel gesture, swipe,
+arrow key, arrow button, rail stop or menu card moves exactly one scene; the scroll is tweened by the engine,
+so no GSAP or Lenis. The transition is scrubbed by the scroll position, so dragging the scrollbar plays it
+both ways, and an idle page settles on the nearest scene. Load `engine-slides.css` + `theme.css` and
+`engine-slides.js` (the template is `index-slides.template.html`). Worked example: `assets/example-slides/`
+(Biro Mimpi).
+
+```js
+window.STORY = {
+  type: 'slides', creativity: 'high', development: false,
+  cta: { label: 'Pesan kursi', href: '#tiket', cursor: 'pesan' },   // optional button under every scene
+  ui: { scene: 'Adegan' },                                          // used in aria labels
+  scenes: [ {
+    name: 'Planet',                    // menu and rail
+    plate: 'img/p2-gurun.webp',        // full-bleed, 3:2, ~2200 px wide
+    ink: 'light' | 'dark',             // light = pale words on a dark plate; a scrim on the words' side follows it
+    tint: '#FF8A5B',                   // this scene's accent: badge, cursor, rail dot, button hover
+    leak: ['rgba(…)', 'rgba(…)'],      // two drifting light-leak colours (screen blend)
+    trans: 'iris' | 'blinds' | 'zoom' | 'skew' | 'fade',   // how THIS scene opens out of the previous one
+    focus: [70, 30],                   // iris centre in % (put it on the scene's subject)
+    fx: 'motes' | 'sand' | 'night' | 'fireflies' | 'birds', fxColor: '#FFC9A0',
+    kicker, h, p,                      // h is split into letters; keep it short and lowercase if the style allows
+    meta: [['Gerbang', 'D-04'], …],    // optional strip of three facts (hidden on phones)
+    cta: 'Pesan pulang',               // optional: renames the button for this scene
+    layers: [ { img, x, y, w,          // centre in % of the stage, width in vw
+                xm, ym, wm,            // the same on phones (the words sit at the bottom there)
+                depth,                 // pointer parallax and how far it rises in / flies out (−1 … 3)
+                float, sway, drift,    // idle bob (vh), rocking (deg), slow side drift (vw)
+                r, flip, o, front,     // rotation, mirror, opacity, above the others
+                phone: false,          // leave it out on phones
+                explode: true } ],     // the scene's subject: on high it bursts into its own pixels when the scene leaves
+  }, … ],
+};
+```
+- **Transitions:** the first scene opens with a horizontal split on load. Use a different `trans` for every
+  scene after it, and point the iris `focus` at the subject.
+- **Leaving scene:** darkened and pushed back; `zoom` flies through it, `skew` pushes it up. On high the
+  subject is erased from the right while its pixels blow left, and the headline's letters scatter.
+- **Arriving scene:** cut-outs rise one after another out of blur (medium and up); the words rise through a
+  mask last.
+- **Idle:** the plate breathes (slow zoom) and drifts against the pointer; cut-outs follow the pointer by
+  `depth`, bob and drift. Particles belong to their scene and fade with it.
+- **Chrome** (in the template): logo, note, menu with one card per scene, a progress rail with a stop per
+  scene, counter, up/down arrows, scroll hint, film grain, cursor. Header and footer flip ink with the scene.
+- **Coda:** normal page flow after the last scene (`data-coda`); any `[data-go="k"]` jumps to scene k.
+  Biro Mimpi turned it into a ticket counter.
+- **Tests:** `__world = { type: 'slides', N, pos(), go(k), cur, VH, taleTop, points }`. Set
+  `window.__noSnap = true` to stop the settle while taking screenshots (`shots.cjs` does). `interact.cjs`
+  runs `interact-slides.cjs` on this type.

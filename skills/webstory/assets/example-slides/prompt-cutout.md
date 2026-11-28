@@ -1,0 +1,4 @@
+Subject: a giant humpback whale floating gracefully as if swimming through the air, seen from the side and slightly below, pectoral fins spread, dark slate-blue back and pale grey-white throat grooves, a few tiny bubbles around it. Nothing else.
+Composition: the whale fills about 88% of the width, centred, with empty margin above and below. 3:2 landscape aspect ratio.
+Background: one perfectly flat solid chroma-key green (#00FF00) fill from edge to edge, with no shadow, no gradient, no ground line and nothing else; the subject is a clean cut-out floating on the green.
+Style: a crisp photographic cut-out for a surreal photo collage: sharp focus, soft natural light matching a dreamy scene, true-to-life colour, subtle film grain, no motion blur, no cast shadow on the background. Absolutely no green anywhere on the subject. No text, no letters, no logos, no number plates, no watermark.

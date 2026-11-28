@@ -1,0 +1,28 @@
+/* Biro Mimpi — a fictional travel bureau for places that only exist in sleep.
+   Reference: a 1960s airline boarding pass laid over surreal fine-art travel photographs. */
+:root{
+  --ground:#140B1F; --ink-light:#FFF6EC; --ink-dark:#2A1636;
+  --font-display:"Funnel Display",Georgia,serif; --font-body:"Funnel Sans",Georgia,serif; --font-label:"Martian Mono",ui-monospace,monospace;
+  --h-weight:700; --grain:.09;
+  --noise:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+body{--accent:var(--tint,#FFC94A)}
+
+/* coda: the ticket counter */
+.coda{position:relative;z-index:2;background:#F7ECDF;color:var(--ink-dark);padding:16vh calc(5vw + 8px) 10vh}
+.coda__k{font:500 .72rem/1 var(--font-label);letter-spacing:.16em;text-transform:uppercase;margin:0 0 3vh}
+.coda__h{font:700 clamp(3rem,9vw,8.6rem)/.86 var(--font-display);letter-spacing:-.05em;margin:0 0 6vh;max-width:11ch}
+.coda__h em{font-style:normal;color:#E0567B}
+.tickets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:22px}
+.ticket{display:grid;grid-template-columns:118px 1fr auto;align-items:stretch;text-align:left;background:#FFF9F1;border-radius:18px;overflow:hidden;color:var(--ink-dark);
+  box-shadow:0 1px 0 rgba(42,22,54,.08),0 18px 40px -24px rgba(42,22,54,.45);transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
+.ticket:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 1px 0 rgba(42,22,54,.08),0 28px 50px -24px rgba(42,22,54,.55)}
+.ticket img{width:100%;height:100%;object-fit:cover}
+.ticket__b{padding:18px 18px 16px;display:flex;flex-direction:column;gap:10px}
+.ticket__c{font:700 2.2rem/1 var(--font-display);letter-spacing:-.04em}
+.ticket__n{font:400 .7rem/1.4 var(--font-label);letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.ticket__s{position:relative;display:grid;place-items:center;width:64px;border-left:2px dashed rgba(42,22,54,.25);font:500 .66rem/1 var(--font-label);letter-spacing:.14em;writing-mode:vertical-rl;text-transform:uppercase}
+.ticket__s::before,.ticket__s::after{content:"";position:absolute;left:-10px;width:18px;height:18px;border-radius:50%;background:#F7ECDF}
+.ticket__s::before{top:-9px}.ticket__s::after{bottom:-9px}
+.coda__f{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;margin-top:12vh;padding-top:22px;border-top:1px dashed rgba(42,22,54,.3);font:400 .7rem/1.5 var(--font-label);letter-spacing:.08em;text-transform:uppercase}
+.coda__f button{text-decoration:underline;text-underline-offset:4px;letter-spacing:inherit;text-transform:inherit;font:inherit}

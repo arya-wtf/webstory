@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="{{LANG}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESCRIPTION}}">
+<link rel="preload" href="{{FIRST_PLATE}}" as="image">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="engine-slides.css">
+<link rel="stylesheet" href="theme.css">
+<link rel="icon" href="{{FAVICON_DATA_URI}}">
+</head>
+<body data-ink="light">
+<!-- webstory · type slides. Everything inside .stage is built by engine-slides.js from story.js. -->
+<header class="hd">
+  <a class="logo" href="#" data-go="0" data-cursor="{{CURSOR_HOME}}"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M20 6a10 10 0 1 0 6 15 8 8 0 0 1-6-15z"/><path d="M5 25c2-2 4-2 6 0s4 2 6 0 4-2 6 0 4 2 6 0"/></svg>{{BRAND}}</a>
+  <p class="hd__note">{{NOTE}}</p>
+  <button class="hd__menu" type="button" data-menu-toggle aria-expanded="false" data-cursor="{{CURSOR_OPEN}}">{{MENU_LABEL}} <i aria-hidden="true"></i></button>
+</header>
+
+<div class="menu" data-menu>
+  <p class="menu__t">{{MENU_KICKER}}</p>
+  <div class="menu__list" data-menu-list></div>
+</div>
+
+<main>
+  <div class="tale" data-tale>
+    <div class="stage">
+      <div class="texts"></div>
+    </div>
+  </div>
+
+  <!-- the coda: normal page flow after the last scene. Biro Mimpi made it a ticket counter (one card per scene,
+       data-go="k" jumps back); see _example/slides/index.html. Keep data-coda and an id the CTA can point at. -->
+  <section class="coda" id="coda" data-coda>
+    <p class="coda__k">{{CODA_KICKER}}</p>
+    <h2 class="coda__h">{{CODA_HEADLINE}}</h2>
+    <p class="coda__p">{{CODA_TEXT}}</p>
+    <div class="coda__f">
+      <span>{{FOOTNOTE}}</span>
+      <button type="button" data-go="0" data-cursor="{{CURSOR_TOP}}">{{BACK_TO_START}} ↑</button>
+    </div>
+  </section>
+</main>
+
+<div class="rail" aria-label="{{PROGRESS_LABEL}}"><span class="rail__fill"></span></div>
+<footer class="ft">
+  <p class="hint"><span></span>{{HINT}}</p>
+  <div class="nav">
+    <p class="count"><b data-now>01</b>/ <span data-all>05</span></p>
+    <button class="arr" type="button" data-prev aria-label="{{PREV_LABEL}}" data-cursor="{{CURSOR_PREV}}"><svg viewBox="0 0 16 16"><path d="M8 13V3M3 8l5-5 5 5"/></svg></button>
+    <button class="arr" type="button" data-next aria-label="{{NEXT_LABEL}}" data-cursor="{{CURSOR_NEXT}}"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8l5 5 5-5"/></svg></button>
+  </div>
+</footer>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"><span class="cursor__label"></span></div>
+
+<script src="story.js"></script>
+<script src="engine-slides.js"></script>
+</body>
+</html>

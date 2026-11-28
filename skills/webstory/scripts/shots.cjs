@@ -23,7 +23,7 @@ const hook = a.hook || '__world', at = String(a.at).split(',').map(Number);
   p.on('console', (m) => { if (m.type() === 'error') errs.push('console: ' + m.text()); });
   p.on('pageerror', (e) => errs.push('pageerror: ' + e.message));
   p.on('response', (r) => { if (r.status() >= 400) errs.push('HTTP ' + r.status() + ' ' + r.url()); });
-  await p.goto(url, { waitUntil: 'networkidle', timeout: 90000 }); await p.waitForTimeout(2800);
+  await p.goto(url, { waitUntil: 'networkidle', timeout: 90000 }); await p.evaluate(() => (window.__noSnap = true)); await p.waitForTimeout(2800);   // __noSnap: the slides engine would otherwise settle on the nearest scene
   for (const x of at) {
     await p.evaluate(({ x, unit, hook, speed }) => {
       const h = window[hook] || {};

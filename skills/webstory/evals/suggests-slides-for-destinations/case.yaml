@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: suggests-slides-for-destinations
+expected_outcome: |
+  The run asks the intake in two cards. Card 1 has the type question first with four of the five types, and marks "Slider adegan" as suggested because the prompt describes several separate places, one screen each, like a slider. Card 2 offers styles that fit the slides type, collage first. Nothing is built before the answers.

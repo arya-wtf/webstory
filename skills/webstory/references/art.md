@@ -14,6 +14,14 @@ characters and one set piece per place.
   building, a street front, a hamlet, a shrine, a harbour, a castle.
 - Order buildings **without** fire, smoke, lamplight or people. Those are added in code so they can move.
 
+**Slides type** (one plate + one to three cut-outs per scene)
+- 1 **plate** per scene: a full-bleed photograph or painting, 3:2, with the left third calm (the words sit
+  there). Every plate a different place, hour and colour; the plate is the scene, so never two alike. No
+  people, vehicles or the subject in it: those are cut-outs, so they can move.
+- 1 subject cut-out per scene (it explodes on high) and up to two companions: a traveller, a boat, a moon.
+  Same lighting mood as its plate. Clouds and other cut-outs can be reused across scenes.
+- Worked briefs: `assets/example-slides/prompt-plate.md` and `prompt-cutout.md`.
+
 **Poster type** (about 12–14 images)
 - 1 hero bust or portrait, front-facing.
 - 1 "after" twin of the hero for the pinned transformation: same pose, framing and size, new state.
@@ -79,6 +87,9 @@ $S/process.sh <project> run-hero x460
 $S/process.sh <project> temple 1500x
 $S/process.sh <project> hero-after x1500 --keep-canvas     # twins that must stay registered: no trimming
 ```
+
+Slides plates have no cut-out: resize only, `magick assets/raw/<plate>.png -resize 2200x -quality 80 site/img/<plate>.webp`
+(about 60–160 KB each). Their cut-outs go through `process.sh` as usual.
 
 The script copes with both things Codex returns (a truly transparent PNG, or the flat green), trims to
 the subject so the bottom edge is the ground line, and writes WebP into `site/img/`.

@@ -5,7 +5,7 @@
 Code that runs is not a page that reads. Take screenshots and look at them.
 
 ```bash
-S=~/.claude/skills/paralaxxnyatu/scripts
+S=~/.claude/skills/webstory/scripts
 # serve <project>/site locally first. In the desktop app: add a python http.server entry to .claude/launch.json and start it
 # with the preview tool. In a plain terminal: python3 -m http.server <port> --bind 127.0.0.1 --directory <project>/site (background).
 

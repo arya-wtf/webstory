@@ -5,9 +5,10 @@ skies of candy-pink clouds, with film grain and a heavy lowercase grotesque. Lea
 "Artistic Parallax Slider" study (webstory-study, Nov 2026). New in webstory 1.1.
 
 **Fits:** product, food and brand stories; dreamy or playful subjects; anything where a real photograph
-of the thing matters more than a drawing of it. The natural partner of the `object` type.
+of the thing matters more than a drawing of it. The natural partner of the `object` and `slides` types.
 
-**Built with it:** cokelat (object type: a cacao pod becomes a chocolate bar).
+**Built with it:** cokelat (object type: a cacao pod becomes a chocolate bar) and Biro Mimpi (slides type:
+five dream destinations, each a full photographic plate with cut-outs on top).
 
 ## Commit to
 One sky and one product world ("candy-pink cumulus over powder blue, studio product photography").
