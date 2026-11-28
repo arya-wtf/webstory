@@ -148,3 +148,40 @@ div.stage[data-stage]` holding only the `.title[data-title]` block, the closing 
 `[data-coda-h]` and `[data-roll]` links), an optional `.seal` link, then the scripts: GSAP, Lenis, `story.js`,
 `engine.js`. Stylesheets: `fonts/fonts.css`, `engine.css`, `theme.css`. `assets/engine/index.template.html`
 is that page with placeholders.
+
+---
+
+## 12. The object engine (`engine-object.js`)
+
+For type `object`: one object in the middle of a pinned screen changes form chapter by chapter. Load
+`engine.css` then `engine-object.css`, and `engine-object.js` instead of `engine.js`. Same header, menu,
+rails, route, asides and coda. Worked example: `assets/example-object/` (cokelat).
+
+```js
+window.STORY = {
+  type: 'object', creativity: 'high', development: true,
+  intro: 60,            // units of scroll for the title before chapter 1
+  chapterLen: 120,      // units per chapter (1 unit = 1% of screen height)
+  morphBefore: 30, morphAfter: 14,   // the change runs from (boundary − 30) to (boundary + 14)
+  explodeDir: 'left',   // high: which way the old form blows away
+  chapters: [ { name, time, menu, img, bg: ['#inner', '#outer'], ink: 'light' | 'dark', h, p,
+                aside: { no, front, back } }, … ],
+  decor: [ { img, x, y, w, wm, depth, front, from, to, o, flip, rise } ],   // cut-outs; x/y in % of screen, w in vw
+  particles: [ { kind, from, to, rate, color, signature } ],                // from/to are chapter indexes
+  effects: [ { kind: 'zoom' | 'shake', at, len, amp } ],                    // camera units, high only
+  timeline(tl, { START, CUT, W, TIER }) {},
+};
+```
+- **Forms** are one image per chapter, all square, same framing, rendered as a chain (each from the
+  previous) and processed with `--keep-canvas`, so the change happens in place. With development off, give
+  every chapter the same `img`.
+- **The change** follows creativity: low crossfades; medium scales, blurs and bursts sparkles; high samples
+  the old form's own pixels and blows them away (`explodeDir`) while the new form rises out of blur, the
+  background skews and blurs, and the old headline's letters scatter. All scrubbed: scroll back and it
+  reassembles.
+- **Background**: each chapter's `bg` pair (a radial gradient) blends into the next during the change; `ink`
+  says which text colour reads on it (`light` = dark text on a light background).
+- **Layout tokens** in `theme.css`: `--obj-x`, `--obj-y`, `--obj-size` (vh), `--ghost` (the giant outline
+  number behind the object), `--form-filter` (e.g. a soft drop shadow).
+- Text sits in the left column, the object right of centre; on phones the object sits above the text.
+- `__world` exposes `START(k)` and `CUT(k)` so `shots.cjs --unit cam` can stop at chapters and boundaries.

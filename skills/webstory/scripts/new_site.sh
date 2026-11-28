@@ -1,5 +1,5 @@
 #!/bin/zsh
-# new_site.sh <project-dir> <scroll-v|scroll|poster> <name>     (scroll-v = vertical, the default; scroll = horizontal)
+# new_site.sh <project-dir> <scroll-v|object|scroll|poster> <name>   (scroll-v = vertical, the default; object = one object changing form; scroll = horizontal)
 #
 # Lays out a new project:
 #   site/            what gets served (img/, fonts/, vendor/ with GSAP + Lenis, _headers)
@@ -14,13 +14,18 @@
 # Refuses to touch a folder that already has a site in it.
 set -u
 P=${1:A}; kind=$2; name=$3; skill=${0:A:h:h}
-[[ $kind == scroll || $kind == scroll-v || $kind == poster ]] || { echo "type must be scroll-v (vertical), scroll (horizontal) or poster"; exit 2 }
+[[ $kind == scroll || $kind == scroll-v || $kind == object || $kind == poster ]] || { echo "type must be scroll-v (vertical), object, scroll (horizontal) or poster"; exit 2 }
 [[ -e $P/site/index.html ]] && { echo "$P already has a site; pick another folder"; exit 2 }
 mkdir -p $P/site/img $P/site/fonts $P/site/vendor $P/prompts $P/assets/raw $P/logs $P/study $P/verify $P/_example
 cp $skill/assets/vendor/gsap.min.js $skill/assets/vendor/lenis.min.js $P/site/vendor/
 [[ $kind == poster ]] && cp $skill/assets/vendor/ScrollTrigger.min.js $P/site/vendor/
 cp $skill/assets/_headers $P/site/_headers
-if [[ $kind == scroll-v ]]; then
+if [[ $kind == object ]]; then
+  cp $skill/assets/engine/engine.css $skill/assets/engine/engine-object.js $skill/assets/engine/engine-object.css $P/site/
+  sed -e 's|<link rel="stylesheet" href="engine.css">|<link rel="stylesheet" href="engine.css">\n<link rel="stylesheet" href="engine-object.css">|' -e 's|<script src="engine.js"></script>|<script src="engine-object.js"></script>|' $skill/assets/engine/index.template.html > $P/site/index.html
+  cp $skill/assets/engine/theme.template.css $P/site/theme.css
+  mkdir -p $P/_example/object; cp -R $skill/assets/example-object/. $P/_example/object/
+elif [[ $kind == scroll-v ]]; then
   cp $skill/assets/engine/engine.js $skill/assets/engine/engine.css $P/site/
   cp $skill/assets/engine/index.template.html $P/site/index.html
   cp $skill/assets/engine/theme.template.css $P/site/theme.css
@@ -37,5 +42,5 @@ print -r -- "{
 }" > $P/wrangler.jsonc
 : > $P/prompts/order.txt
 echo "ready: $P  (type $kind)"
-[[ $kind == scroll-v ]] && echo "next: write site/story.js (references/engine.md), the briefs in prompts/, theme.css from the style file, then fill index.html"
-[[ $kind != scroll-v ]] && echo "next: write the story and the look, then the briefs in prompts/, then build into site/"
+[[ $kind == scroll-v || $kind == object ]] && echo "next: write site/story.js (references/engine.md), the briefs in prompts/, theme.css from the style file, then fill index.html"
+[[ $kind != scroll-v && $kind != object ]] && echo "next: write the story and the look, then the briefs in prompts/, then build into site/"

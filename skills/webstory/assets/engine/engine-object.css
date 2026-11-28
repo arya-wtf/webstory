@@ -1,0 +1,46 @@
+/* webstory engine · type "object". Load after engine.css (header, menu, rails, route, asides, coda come from there).
+   Extra theme tokens: --obj-x --obj-y (where the object sits, in %), --obj-size (vh), --ghost (giant number colour). */
+.type-object .stage{background:var(--bg)}
+.obg{position:absolute;inset:-6%;background:radial-gradient(120% 90% at 62% 45%,var(--b1,#f4dde4) 0%,var(--b2,#a9c2dd) 100%);transform:skewY(var(--skew,0deg));filter:blur(var(--sblur,0px))}
+.obg::after{content:"";position:absolute;inset:0;background:var(--obg-overlay,none)}
+.odecor{position:absolute;inset:0;pointer-events:none;transform:skewY(var(--skew,0deg));filter:blur(var(--sblur,0px))}
+.odec{position:absolute;left:calc(var(--x) * 1%);top:calc(var(--y) * 1%);width:calc(var(--w) * 1vw);max-width:none;opacity:0;will-change:transform;
+  transform:translate(-50%,-50%) translate(var(--px,0),calc(var(--py,0) + var(--dy,0) * var(--u))) scale(var(--kb,1)) rotate(var(--r,0deg)) scaleX(var(--flip,1))}
+.oghost{position:absolute;left:var(--obj-x,60%);top:var(--obj-y,52%);transform:translate(-50%,-50%);pointer-events:none}
+.oghost span{position:absolute;left:0;top:0;transform:translate(-50%,-50%);font:var(--ghost-weight,800) min(62vh,40vw)/.8 var(--font-display);color:transparent;-webkit-text-stroke:2px var(--ghost,rgba(255,255,255,.55));opacity:0;white-space:nowrap;letter-spacing:-.04em}
+.oobj{position:absolute;left:var(--obj-x,60%);top:var(--obj-y,52%);width:min(calc(var(--obj-size,74) * var(--u)),48vw);aspect-ratio:1;pointer-events:none;will-change:transform;
+  transform:translate(-50%,-50%) translate(var(--px,0),var(--py,0)) scale(calc(var(--kb,1) * var(--zoom,1))) translateX(var(--shx,0))}
+.oobj__in{position:absolute;inset:0}
+.oform{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;will-change:transform,opacity,filter;filter:var(--form-filter,none)}
+.oform:first-child{opacity:1}
+.type-object .fx{position:absolute;inset:0;pointer-events:none}
+.type-object .fx canvas{width:100%;height:100%;display:block}
+
+/* title block, then one block of text per chapter, both in the left column */
+.otitle{position:absolute;left:calc(var(--rail) + 5vw);top:50%;transform:translateY(-50%);color:var(--title,var(--txt-dark));pointer-events:none}
+.otitle .title{position:relative;left:auto;top:auto;transform:none;width:auto}
+.otext{position:absolute;inset:0;pointer-events:none}
+.och{position:absolute;left:calc(var(--rail) + 5vw);top:50%;transform:translateY(-50%);width:min(36vw,540px);color:var(--txt);visibility:hidden;opacity:1;pointer-events:auto}
+.och__k{display:flex;align-items:center;gap:.8em;font:500 .86rem/1 var(--font-label);letter-spacing:.18em;margin-bottom:2.2vh}
+.och__k b{display:inline-grid;place-items:center;min-width:2.4em;height:1.9em;background:var(--accent);color:var(--badge-ink,#fff);font-weight:500}
+.och__h{font:var(--h-weight,800) clamp(2.6rem,8.4vh,6.2rem)/.92 var(--font-display);letter-spacing:-.03em;margin-bottom:2.4vh;text-transform:var(--h-case,none)}
+.och__h .w{display:inline-block;overflow:hidden;vertical-align:top;padding:.1em .04em .12em 0;margin:-.1em -.04em -.12em 0}
+.tier-high .och__h .w{overflow:visible}
+.och__h i,.och__h em{display:inline-block;font-style:normal}
+.och__p{font:400 clamp(1.02rem,2.2vh,1.24rem)/1.5 var(--font-body);max-width:30em}
+.och .tk{position:relative;left:auto;right:auto;top:auto;display:block;margin-top:3.4vh;width:min(25vh,220px);transform:rotate(-2deg);opacity:1}
+.och .tk--note{width:min(46vh,380px)}
+
+@media (max-width:820px){
+  .oobj{left:50%;top:36%;width:min(46vh,82vw)}
+  .oghost{left:50%;top:36%}
+  .oghost span{font-size:min(40vh,62vw)}
+  .otitle{left:18px;right:18px;top:auto;bottom:16vh;transform:none}
+  .och{left:18px;right:30px;top:auto;bottom:6vh;transform:none;width:auto}
+  .och__h{font-size:clamp(2rem,10vw,2.8rem)}
+  .och__p{font-size:.98rem;line-height:1.42}
+  .och .tk{display:none}
+  .odec{left:calc(var(--xm) * 1%);top:calc(var(--ym) * 1%);width:calc(var(--wm) * 1vw)}
+  .odec--desk{display:none}
+}
+@media (prefers-reduced-motion:reduce){.odec{transition:none}}

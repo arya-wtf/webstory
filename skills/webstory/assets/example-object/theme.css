@@ -1,0 +1,33 @@
+/* cokelat — theme: collage
+   Acuan: montase foto surreal ala poster indie 2020-an. Potongan foto produk melayang di langit pastel
+   berawan pink, grain film, huruf grotesk tebal huruf kecil. Cokelat tua memiliki halaman di akhir. */
+:root{
+  --bg:#2B1A14;
+  --sky-1:#F4D7E0;--sky-2:#E9C9D6;--sky-3:#B9CBE3;
+  --ink:#2B1A14;
+  --accent:#E8505B;--accent-2:#F2B544;
+  --paper:#F6EEE8;--paper-ink:#2B1A14;--card:#2B1A14;--card-ink:#F6EEE8;
+  --card-a:#FFF8F3;--card-a-ink:#2B1A14;--badge-ink:#FFF8F3;
+  --txt-dark:#FFF4EC;--txt-light:#2B1A14;
+  --mist-dark:transparent;--mist-light:transparent;
+  --scrim-dark:rgba(43,26,20,.55);--scrim-light:rgba(244,215,224,.5);
+  --rail-dark:rgba(43,26,20,.25);--rail-light:rgba(255,248,243,.35);
+  --title:#2B1A14;
+  --ghost:rgba(255,255,255,.6);
+  --vig:rgba(43,26,20,.28);
+  --obj-x:62%;--obj-y:52%;--obj-size:74;
+  --form-filter:drop-shadow(0 calc(2.4 * var(--u)) calc(3 * var(--u)) rgba(43,26,20,.28));
+  --font-display:'Bricolage Grotesque','Arial Black',sans-serif;
+  --font-body:'Hanken Grotesk','Helvetica Neue',Arial,sans-serif;
+  --font-label:'Geist Mono',ui-monospace,Menlo,monospace;
+  --title-weight:800;--h-weight:800;
+  --title-size:30;--title-vw:15;
+  --hdr-font:800 1.2rem/1 var(--font-display);
+  --grain-o:.2;
+  --grain-img:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .12 0 0 0 0 .1 0 0 0 1.5 -.42'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.title__h{letter-spacing:-.045em}
+.title__l--s{font:500 .14em/1.4 var(--font-label);font-style:normal;letter-spacing:.24em;color:var(--accent);text-transform:uppercase}
+.och__h{letter-spacing:-.04em}
+.menu__no,.rail__no{font-style:normal;font-family:var(--font-label);font-weight:500}
+.coda__h{letter-spacing:-.04em}

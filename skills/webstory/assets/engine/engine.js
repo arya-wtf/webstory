@@ -40,7 +40,9 @@
     pointer: TIER >= 1 && !RM,            // depth shift with the mouse
     flip: TIER >= 1,                      // asides turn over; on low they are plain notes
     scramble: TIER >= 1 && !RM,
-    effects: TIER >= 2 && !RM,            // per-scroll effects: flash, shake, glitch, zoom
+    effects: TIER >= 2 && !RM,            // per-scroll effects: flash, shake, glitch, zoom, and the skew + blur hand-off between chapters
+    kenburns: TIER >= 1 && !RM,           // buildings breathe with a slow zoom (from the parallax slider study)
+    explodeWords: TIER >= 2 && !RM,       // giant place names scatter instead of sinking
     puppet: TIER >= 1,                    // travellers bounce and lean; on low they glide
   };
   const STAGE_MODE = S.stageMode || (TIER === 0 ? 'hide' : TIER === 1 ? 'burst' : 'wipe');
@@ -265,10 +267,12 @@
   const pick = (o, k) => (narrow && o[k + 'm'] !== undefined ? o[k + 'm'] : o[k]);
   function placeSets() {
     setsBox.innerHTML = '';
-    SETS = (S.sets || []).map((s) => {
+    SETS = (S.sets || []).map((s, i) => {
       const im = el('img', 'it set'); im.src = s.img; im.alt = ''; im.decoding = 'async';
       const y = s.level !== undefined ? Y[s.level] : s.y, x = pick(s, 'x'), w = s.w, wv = narrow ? s.wm || 60 : 200;
-      im.style.cssText = '--x:' + x + ';--y:' + y + ';--w:' + w + ';--wv:' + wv + ';--sink:' + (s.sink || 1.2);
+      // pointer depth per building: neighbours move in opposite directions, like the slider's layers
+      const pd = s.depth !== undefined ? s.depth : i % 2 ? -1 : 1;
+      im.style.cssText = '--x:' + x + ';--y:' + y + ';--w:' + w + ';--wv:' + wv + ';--sink:' + (s.sink || 1.2) + ';--pd:' + pd + ';--kbd:' + (7 + (i % 3) * 2) + 's';
       setsBox.appendChild(im);
       return { el: im, name: s.name, x, y, wPct: (Math.min(w * U, (wv * VW) / 100) / VW) * 100 };
     });
@@ -429,7 +433,7 @@
   }
 
   /* ---------- per-scroll effects (high only): driven by the camera, so scrolling back undoes them ---------- */
-  let effPrev = -1, effPrevR = -1;
+  let effPrev = -1, effPrevR = -1, skewNow = 0, skewOn = false;
   function effects(c, t, rc) {
     const now = performance.now();
     // an effect marked `pre: true` is placed on the pre-roll clock (the title transformation), others on the world camera.
@@ -452,6 +456,13 @@
       else if (e.kind === 'glitch') glitch = Math.max(glitch, w * (e.amp || 1));
       else if (e.kind === 'zoom') zoom = Math.max(zoom, w * (e.amp || 1));
     }
+    // the slider's "skew vertical" hand-off: the world leans and blurs for a moment as each chapter begins
+    let skew = 0;
+    if (FX.effects && S.skewChapters !== false) for (let k = 1; k < chapters.length; k++) skew = Math.max(skew, bell(c, chapters[k].at - 14, chapters[k].at + 10, 10));
+    skewNow = skew * (S.skewAmp || 3);
+    const sb = skew > 0.02;
+    if (sb !== skewOn) { skewOn = sb; stage.classList.toggle('is-skew', sb); }
+    if (sb) stage.style.setProperty('--sblur', f2(skew * 4) + 'px');
     flashEl.style.opacity = flash.toFixed(3);
     stage.style.setProperty('--shx', (shake ? Math.sin(t * 61) * shake * 0.6 * U : 0).toFixed(1) + 'px');
     stage.style.setProperty('--shy', (shake ? Math.cos(t * 47) * shake * 0.4 * U : 0).toFixed(1) + 'px');
@@ -474,7 +485,8 @@
     $$('.word', wordsLy).forEach((w) => {
       const L = $$('i', w), a = +w.dataset.in, b = +w.dataset.out;
       tl.fromTo(L, { y: 0, yPercent: 112 }, { y: 0, yPercent: 0, duration: 18, ease: 'power3.out', stagger: TIER ? 1.6 : 0 }, a);
-      if (b < W) tl.fromTo(L, { yPercent: 0 }, { yPercent: 112, duration: 14, ease: 'power2.in', stagger: TIER ? 1.2 : 0, immediateRender: false }, b);
+      if (b < W && FX.explodeWords) tl.fromTo(L, { x: 0, rotation: 0, opacity: 1 }, { x: () => -(VW * (0.15 + Math.random() * 0.35)), yPercent: () => (Math.random() - 0.6) * 160, rotation: () => (Math.random() - 0.5) * 120, opacity: 0, duration: 22, ease: 'power2.in', stagger: 1, immediateRender: false }, b);
+      else if (b < W) tl.fromTo(L, { yPercent: 0 }, { yPercent: 112, duration: 14, ease: 'power2.in', stagger: TIER ? 1.2 : 0, immediateRender: false }, b);
     });
     // the title figure's transformation, scrubbed on the pre-roll clock while the world waits
     if (hero && S.hero.transform) {
@@ -554,7 +566,10 @@
     tilt = smooth(clamp((c - (W - 100)) / 96, 0, 1)) * (narrow ? 15 : 21) * U;
     if (dirty || rc !== rcam || Math.abs(mx - lmx) > 0.0004) {
       cam = c; rcam = rc; lmx = mx; dirty = false;
-      for (const L of LAYERS) L.el.style.transform = 'translate3d(' + (-mx * L.d * 1.6 * U).toFixed(1) + 'px,' + (-c * L.d * U - my * L.d * 1.2 * U + tilt).toFixed(1) + 'px,0)';
+      const sk = skewNow ? ' skewY(' + f2(skewNow) + 'deg)' : '';
+      for (const L of LAYERS) L.el.style.transform = 'translate3d(' + (-mx * L.d * 1.6 * U).toFixed(1) + 'px,' + (-c * L.d * U - my * L.d * 1.2 * U + tilt).toFixed(1) + 'px,0)' + (L.d < 1.5 ? sk : '');
+      // pointer depth for buildings, in px, read by CSS as calc(var(--pmx) * var(--pd))
+      if (FX.pointer) { stage.style.setProperty('--pmx', f2(mx * 1.4 * U) + 'px'); stage.style.setProperty('--pmy', f2(my * 1 * U) + 'px'); }
       if (PRE) pre.time(rc);
       tl.time(c); setGrade(c); setNight(c); setSuns(c); chrome(c, y);
     } else if (y > taleEnd) chrome(c, y);

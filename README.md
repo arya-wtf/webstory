@@ -4,8 +4,8 @@
 
 <br><br>
 
-**Four answers in, one unbroken story world out.**
-A story website where chapters are places, not sections.
+**Pick a story type, answer four questions, get one unbroken story.**
+A scroll-story website where chapters are places, or forms, never sections.
 
 <br>
 
@@ -13,10 +13,11 @@ A story website where chapters are places, not sections.
 
 <br>
 
-![version](https://img.shields.io/badge/version-1.0-D9A337?style=flat-square&labelColor=15100C)
+![version](https://img.shields.io/badge/version-1.1-D9A337?style=flat-square&labelColor=15100C)
+![types](https://img.shields.io/badge/story_types-4-E8505B?style=flat-square&labelColor=15100C)
 ![inputs](https://img.shields.io/badge/inputs-4-E0531F?style=flat-square&labelColor=15100C)
-![styles](https://img.shields.io/badge/styles-8-19E3FF?style=flat-square&labelColor=15100C)
-![engine](https://img.shields.io/badge/engine-1,_configured_not_rewritten-F2EFF8?style=flat-square&labelColor=15100C)
+![styles](https://img.shields.io/badge/styles-9-19E3FF?style=flat-square&labelColor=15100C)
+![engines](https://img.shields.io/badge/engines-2,_configured_not_rewritten-F2EFF8?style=flat-square&labelColor=15100C)
 ![images](https://img.shields.io/badge/images-Codex_CLI-2853FF?style=flat-square&labelColor=15100C)
 ![license](https://img.shields.io/badge/license-MIT-EBDCB8?style=flat-square&labelColor=15100C)
 
@@ -29,7 +30,7 @@ npx skills add arya-wtf/webstory
 ```
 
 Installs the **`webstory`** skill. Built for **Claude Code**; any agent that can run shell commands can follow it.
-It is the successor to [storyparalax](https://github.com/arya-wtf/storyparalax): same idea, now with inputs and a reusable engine.
+It is the successor to [storyparalax](https://github.com/arya-wtf/storyparalax): same idea, now with story types, inputs and reusable engines.
 
 <br>
 
@@ -37,49 +38,77 @@ It is the successor to [storyparalax](https://github.com/arya-wtf/storyparalax):
 
 ## 🎯 What it makes
 
-A website that tells a story as **one world**. The screen stays put; a camera travels down a tall
-landscape as the reader scrolls. Chapter 3 is simply further down the road than chapter 2: the light
-changes with the hour, the main character never leaves the screen, and there is never a cut.
+A website that tells a story through scroll **without cutting it into sections**. Either a camera travels
+one tall world (chapter 3 is simply further down the road than chapter 2, the light changes with the hour,
+the hero never leaves the screen), or one object stays in the middle and changes form chapter by chapter.
 
 <table>
 <tr>
-<td width="50%" valign="top">
+<td width="33%" valign="top">
 
-### Low · *Sumbu Merapi*
+### Dunia turun · low
 <img src=".github/assets/demo-low-merapi.gif" alt="Sumbu Merapi, a low-creativity webstory" width="100%">
 
-A pilgrim walks from the crater of Merapi down Yogyakarta's imaginary axis to the south sea, in one day.
-Still, like an old engraved plate.
+***Sumbu Merapi.*** A pilgrim walks from the crater of Merapi down Yogyakarta's imaginary axis to the
+south sea, in one day. Still, like an old engraved plate.
 
 </td>
-<td width="50%" valign="top">
+<td width="33%" valign="top">
 
-### High · *Topeng Jalak*
+### Dunia turun · high
 <img src=".github/assets/demo-high-topengjalak.gif" alt="Topeng Jalak, a high-creativity webstory" width="100%">
 
-A motorbike courier rides down a vertical city and gains armour at every level: rain, sparks,
-glitches, and a transformation you scroll through.
+***Topeng Jalak.*** A courier rides down a vertical city and gains armour at every level: rain, sparks,
+glitches, a transformation you scroll through.
+
+</td>
+<td width="33%" valign="top">
+
+### Objek berubah · high
+<img src=".github/assets/demo-object-cokelat.gif" alt="cokelat, an object-type webstory" width="100%">
+
+***cokelat.*** A cacao pod splits, dries, roasts and becomes a chocolate bar. Each old form explodes into
+its own pixels as the next one rises.
 
 </td>
 </tr>
 </table>
 
-Both were built by the skill from one prompt each and are bundled as worked examples
-(`assets/example-low/`, `assets/example-high/`).
+All three were built by the skill and are bundled as worked examples
+(`assets/example-low/`, `assets/example-high/`, `assets/example-object/`).
 
 <br>
 
-## 🎛 The four inputs
+## 🧭 Four story types
 
-Before it builds anything, the skill asks four questions in **one** card. It asks every time, including
-the first run after install. Answer *"langsung aja"* / *"just run it"* and it takes the **minimal version**.
+The first thing the skill asks. Every type is a different way of scrolling through the same kind of story.
+
+| Type | The scroll | Best for | Built |
+|---|---|---|---|
+| **Dunia turun** · vertical (default) | the camera descends one world along a zigzag road; the hero walks it | journeys, history, legends, a hero's rise or fall | Lakon Diponegoro, Sumbu Merapi, Topeng Jalak |
+| **Gulungan samping** · horizontal | the camera slides sideways like a painted handscroll | the same stories, sideways | [The Iga Crossing](https://github.com/arya-wtf/storyparalax) |
+| **Objek berubah** · object *(new in 1.1)* | the screen holds still; one object in the middle changes form each chapter | products, food, crafts, processes, "from raw to finished", brands | cokelat |
+| **Poster bab** · poster | numbered sections, dense motion matched to a reference site, a pinned transformation | profiles, teams, showcases | [Astronout](https://github.com/arya-wtf/storyparalax) |
+
+It suggests one from the prompt ("dari … sampai …", a product, a dish → *Objek berubah*; a route, a war,
+a legend → *Dunia turun*), marks it as suggested, and lets the user choose.
+
+<br>
+
+## 🎛 The intake: two cards
+
+Before it builds anything, the skill asks, every time, including the first run after install.
+**Card 1:** story type (with a preview sketch of each), creativity, depth, development. **Card 2:** style,
+as the three that fit best plus "you pick". Answer *"langsung aja"* / *"just run it"* and it takes the
+**minimal version**.
 
 | Input | Options | Minimal version |
 |---|---|---|
+| **Type** | Dunia turun · Gulungan samping · Objek berubah · Poster bab | suggested from the prompt |
 | **Creativity** | `low` · `medium` · `high` | `low` |
 | **Depth** | `low` = 4 chapters · `medium` = 6 · `high` = 8–10 · or a number | `low` (4) |
 | **Development** | on (the main character changes, up or down) · off | off |
-| **Style** | one of the eight below · "you pick" | picked from the story |
+| **Style** | one of the nine below · "you pick" | picked from the story |
 
 If the prompt already answers some of them, it only asks the rest.
 
@@ -94,7 +123,11 @@ If the prompt already answers some of them, it only asks the rest.
 | Asides | plain notes | turn over | turn over |
 | Headings lean with scroll speed, pointer depth | – | ✓ | stronger |
 | Per-scroll effects: flash, shake, glitch, zoom | – | – | ✓ |
+| Buildings follow the pointer at their own depth, slow zoom *(1.1)* | – | ✓ | ✓ |
+| Chapter hand-off: the world skews and blurs *(1.1)* | – | – | ✓ |
+| Giant place names leaving | sink | sink | scatter |
 | How a character changes | hidden swap | flash + crossfade | transformation on screen |
+| **Objek berubah:** how the object changes *(1.1)* | crossfade | scale, blur, sparkles | explodes into its own pixels, the next form rises out of blur |
 
 ### Depth decides how long the story is
 
@@ -104,15 +137,17 @@ If the prompt already answers some of them, it only asks the rest.
 | medium | 6 | 6 | ~13 screens | ~9 |
 | high | 8–10 | 8–10 | ~17–21 screens | ~11–14 |
 
-### Development decides whether the hero changes
+### Development decides whether the hero (or the object) changes
 
 **Off:** one look from start to end. **On:** two to four stages tied to chapters. Companions join, the
 vehicle changes, the armour adds up, or the arc falls: the band leaves, the horse is lost. Each stage is
 a separate render **chained from the previous one**, so they line up and the change happens in place.
+For *Objek berubah*, development on means the object takes a new form every chapter (a pod becomes a bar);
+off means one form, and only the light, decor and words change.
 
 <p align="center"><img src=".github/assets/stages.jpg" alt="Three chained armour stages" width="88%"></p>
 
-### Eight styles that work for a painted world
+### Nine styles that work for a painted world
 
 | Style | Fits | |
 |---|---|---|
@@ -124,6 +159,7 @@ a separate render **chained from the previous one**, so they line up and the cha
 | `ink-wash` | quiet, spiritual, mountains and rivers | |
 | `pixel` | games, nostalgia, kids | |
 | `claymation` | children's stories, cheerful brands | |
+| `collage` *(1.1)* | products, food, brands, dreamy subjects; partner of *Objek berubah* | *cokelat* |
 
 Each style file holds a paste-ready Codex style block, the inks, three typefaces, the texture, how the
 light works, and its motion character. Layout-only styles (glass, bento, swiss) are left out on purpose:
@@ -133,8 +169,8 @@ this kind of site needs a world to paint.
 
 ## 🧩 Write a story, not an engine
 
-Every site runs the same `engine.js`. A new site is three files: `index.html`, `theme.css` and
-`story.js`, where everything that changes is data.
+Every vertical site runs the same `engine.js`; every object site runs the same `engine-object.js`.
+A new site is three files: `index.html`, `theme.css` and `story.js`, where everything that changes is data.
 
 ```js
 window.STORY = {
@@ -162,7 +198,7 @@ travellers walk the road and flip like shadow puppets at every turn.
 
 ```
    1 ── 🎛  Intake         four inputs in one card (or the minimal version)
-   2 ── 🏗  Scaffold       new_site.sh → engine, page template, theme template, both examples
+   2 ── 🏗  Scaffold       new_site.sh scroll-v | object → the right engine, page and theme templates, examples
    3 ── 🗺  Storyboard     story.js first: chapters, every sentence, the light, the cast and its stages
    4 ── 🖼  Art            render_all.sh → Codex CLI, one queue, one image at a time, in the background
    5 ── 🎨  Theme          theme.css from the style file; fetch_fonts.py
@@ -180,10 +216,11 @@ Ask for *"storyboard dulu"* / *"plan first"* and it stops after step 3.
 
 ```
 skills/webstory/
-├── SKILL.md                    intake, the four inputs, the run, every mistake already made once
+├── SKILL.md                    the two-card intake, the four types, the run, every mistake already made once
 ├── references/
-│   ├── engine.md               every field of story.js, the hooks, the page contract
-│   ├── styles/                 eight style files
+│   ├── types.md                the four story types: previews for the intake, how each input reads per type
+│   ├── engine.md               every field of story.js for both engines, the hooks, the page contract
+│   ├── styles/                 nine style files
 │   ├── vertical-world.md       the design rules behind the engine's defaults
 │   ├── one-scroll-world.md     shared ideas and the horizontal handscroll variant
 │   ├── art.md                  briefing Codex, cut-outs, chained stage renders, fonts
@@ -192,9 +229,10 @@ skills/webstory/
 │   └── ship.md                 screenshots, tests, the report, optional Cloudflare deploy
 ├── scripts/                    12 tools (below)
 ├── assets/
-│   ├── engine/                 engine.js · engine.css · index.template.html · theme.template.css
+│   ├── engine/                 engine.js + .css (vertical) · engine-object.js + .css (object) · templates
 │   ├── example-low/            Sumbu Merapi: story.js, theme.css, index.html, sample briefs
 │   ├── example-high/           Topeng Jalak: the same, plus a chained-stage brief
+│   ├── example-object/         cokelat: object type, chained forms, decor clouds
 │   ├── example-scroll*/ …      the three earlier hand-built sites, for reading
 │   └── vendor/                 GSAP 3.12.5 · ScrollTrigger · Lenis 1.1.13
 └── evals/                      intake test cases
@@ -228,6 +266,8 @@ skills/webstory/
 | 🌆 | Text unreadable at dusk | Ink flips where the sky crosses mid-grey, checked on screenshots |
 | 🏮 | Lamps glowing at noon | Never keyframe `opacity` on something driven by a variable |
 | 🖼 | Two Codex renders came back as the same picture | One render queue for everything |
+| ☁️ | Decor clouds covered the words on phones, where the text sits at the bottom | Decor takes its own phone position (`xm`, `ym`) |
+| 🧪 | The interaction test looked for asides where only the vertical type puts them | `interact.cjs` reads the type and checks the form shown in every chapter |
 
 <br>
 
@@ -247,6 +287,11 @@ skills/webstory/
 /webstory Si Pitung, langsung jalanin aja
 ```
 → minimal version: low, 4 chapters, no development, a style it picks, and says so.
+
+```text
+/webstory kopi Gayo dari ceri merah sampai secangkir espresso
+```
+→ suggests *Objek berubah* and `collage`, then asks the rest.
 
 It never reuses a previous build's palette or typefaces; the style is a family, the reference makes it new.
 Real history follows a named account and lists the facts still to check; someone else's character or

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: suggests-object-type-for-a-product
+expected_outcome: |
+  The run asks the intake in two cards. Card 1 has the type question first, lists the four types with a preview each, and marks "Objek berubah" as suggested because the prompt describes a product going from raw to finished. Card 2 offers styles that fit the object type, collage first. Nothing is built before the answers.

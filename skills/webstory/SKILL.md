@@ -1,57 +1,64 @@
 ---
 name: webstory
 description: >-
-  Build a story website where every chapter fuses into one continuous parallax world, from a single prompt:
-  ask four inputs (creativity low/medium/high, story depth = number of chapters, main-character development
-  on/off, visual style from eight), then storyboard, order illustrations from Codex CLI, build on a
-  configurable vertical engine, and check it on desktop and phone. Also builds the horizontal handscroll
-  variant and the "poster" type (numbered chapters with dense micro-interactions matched to a reference site).
-  Use this whenever the user says webstory, web story, "website cerita", "cerita yang nyatu", "parallax
-  menyatu", "section-nya nyatu", "satu gulungan", scrollytelling, "one-scroll story", "kayak website ninja",
-  "kayak Diponegoro", "kayak astronout", "micro-interaction kaya website ini", or asks for a story,
-  history, legend, journey or hero site told through scroll animation, even if the skill is not named.
-  Not for ordinary landing pages, dashboards or web apps.
+  Build a scroll-story website from a single prompt, in one of four story types: a world the camera descends
+  (vertical), a handscroll that slides sideways (horizontal), one object that changes form chapter by chapter
+  (object, for products, food and brands), or numbered poster chapters with dense motion (poster). Always asks
+  the inputs first (type, creativity low/medium/high, depth = number of chapters, development on/off, then a
+  style from nine), storyboards, orders illustrations from Codex CLI, builds on configurable engines, and checks
+  desktop and phone. Use this whenever the user says webstory, web story, "website cerita", "cerita yang
+  nyatu", "parallax menyatu", "section-nya nyatu", "satu gulungan", scrollytelling, "one-scroll story",
+  "kayak website ninja", "kayak Diponegoro", "kayak astronout", "objek berubah", "produk yang berubah wujud
+  pas di-scroll", "dari bahan sampai jadi", "micro-interaction kaya website ini", or asks for a story,
+  history, legend, journey, product or hero site told through scroll animation, even if the skill is not
+  named. Not for ordinary landing pages, dashboards or web apps.
 ---
 
-# webstory · v1.0
+# webstory · v1.1
 
-A story told as **one world**. The screen stays put and a camera travels down a tall landscape as the
-reader scrolls: chapters are places further down the road, the light changes with the hour, and the main
-character never leaves the screen. Three earlier builds taught everything here; v1.0 turns their
-lessons into four inputs and an engine you configure instead of rewrite.
+A story told through scroll, in one of **four types**. Chapters are never separate sections: either the
+camera travels one world, or one object changes in place while everything around it follows. Every earlier
+build taught something here; the inputs and the engines turn those lessons into choices.
 
-| Type | What it is | Read first |
+| Type | The scroll | Best for | Read first |
+|---|---|---|---|
+| **Dunia turun** · `vertical` (default) | the camera descends a world along a zigzag road | journeys, history, legends, a hero | `references/engine.md`, `references/vertical-world.md` |
+| **Gulungan samping** · `horizontal` | the camera slides sideways like a handscroll | the same, when asked for sideways | `references/one-scroll-world.md` |
+| **Objek berubah** · `object` | the screen holds; one object changes form each chapter | products, food, crafts, processes, brands | `references/engine.md` §12 |
+| **Poster bab** · `poster` | numbered sections, dense motion, a pinned transformation | profiles, teams, showcases | `references/poster-site.md`, `references/study.md` |
+
+`references/types.md` is the menu: previews, how each input reads per type, and how to suggest a type.
+
+## 1. Intake: always ask first, in two cards
+
+Before anything else (no folder, no files, no renders), ask. Every time the skill runs, including the first
+run after it is installed in a new agent.
+
+**Card 1 (AskUserQuestion, four questions):**
+
+| Question | Options (recommended first) | Minimal version |
 |---|---|---|
-| **scroll · vertical** (default) | Camera descends a zigzag road down a slope or a city | `references/engine.md`, `references/vertical-world.md` |
-| scroll · horizontal | Camera tracks sideways like a handscroll (only when asked: "horizontal", "ke samping", "kayak ninja") | `references/one-scroll-world.md` |
-| poster | Numbered chapters, motion matched to a measured reference site, a pinned transformation | `references/poster-site.md`, `references/study.md` |
+| **Tipe story** | Dunia turun · Gulungan samping · Objek berubah · Poster bab, each with its `preview` sketch from `types.md` and an example name | suggested from the prompt |
+| **Kreativitas** | low · medium · high | low |
+| **Kedalaman** | low = 4 chapters · medium = 6 · high = 8–10 (or the user types a number) | low (4) |
+| **Development** | nyala (the hero or object changes, rising or falling) · mati | mati |
 
-## 1. Intake: always ask first
+**Card 2 (one question), after card 1:** **Style**. A question holds four options, so offer the three styles
+that fit this type and subject best (each with a one-line "looks like …") plus "Pilihin aja"; the user can
+type any of the nine. Put the best fit first.
 
-Before anything else (no folder, no files, no renders), ask the four inputs in **one** question card
-(AskUserQuestion, four questions). Ask every time the skill runs, including the first run after it is
-installed in a new agent. Put the recommended option first in each question.
-
-| Input | Options | Default (the "minimal version") |
-|---|---|---|
-| **Kreativitas** (creativity) | low · medium · high | low |
-| **Kedalaman** (depth) | low = 4 chapters · medium = 6 · high = 8–10 · or a number | low (4) |
-| **Development** (main character changes) | nyala (rising or falling) · mati | mati |
-| **Style** | one of the eight below · "terserah" (you pick) | you pick from the story |
-
-Skip the card only when the prompt already answers all four, or when the user says they just want it
-run ("udah jalanin aja", "terserah", "langsung aja", "skip"): then use the **minimal version** (low,
-4 chapters, development off, a style you choose) and say so in one line. If the prompt answers some, ask
-only the rest. Infer type, direction, language and subject from the prompt; ask only if there is no
-subject at all.
+Skip a card only for inputs the prompt already answers. If the user says to just run it ("udah jalanin aja",
+"terserah", "langsung aja", "skip"), use the **minimal version** (suggested type, low, 4 chapters,
+development off, a style you pick) and say so in one line. Infer language and subject from the prompt; ask
+only if there is no subject at all.
 
 Then send one short message in the user's language with every decision, and keep going:
 
 ```
-Tipe:        scroll vertikal
-Input:       kreativitas low · kedalaman 5 babak · development mati · style engraving
+Tipe:        objek berubah
+Input:       kreativitas high · kedalaman 5 babak · development nyala · style collage
 Cerita:      <one sentence>
-Acuan:       <the style's concrete object: "pelat ukiran buku perjalanan Jawa 1850-an">
+Acuan:       <the style's concrete object: "montase foto produk melayang di langit pink">
 Bahasa:      Indonesia
 ```
 
@@ -68,9 +75,14 @@ Bahasa:      Indonesia
 | Asides | plain notes | turn over on click | turn over on click |
 | Headings lean with scroll speed, label scramble, pointer depth | no | yes | stronger |
 | Per-scroll effects (flash, shake, glitch, zoom) | no | no | yes, one or more per chapter |
+| Buildings follow the pointer at their own depth, slow zoom | no | yes | yes |
+| Chapter hand-off: the world skews and blurs for a moment | no | no | yes |
+| Giant place names leaving | sink | sink | scatter |
 | Character stage change | hidden swap behind an occluder | flash + quick crossfade | scrubbed transformation on screen |
+| **object type:** change between forms | crossfade | scale, blur, sparkle burst | the old form explodes into its own pixels, the new one rises out of blur |
 
-Creativity is effects only. The look comes from the style.
+Creativity is effects only. The look comes from the style. The pointer depth, slow zoom, exploding
+exit and skew hand-off come from the study of a parallax slider (`webstory-study`, Nov 2026).
 
 ### Depth: number of chapters, which sets the length
 
@@ -82,16 +94,19 @@ Creativity is effects only. The look comes from the style.
 
 A number ("kedalaman 5") is the chapter count. `levels = chapters × 2 + 1`.
 
-### Development: does the main character change?
+### Development: does the main character (or the object) change?
 
-- **mati (off)** — one look from start to end; only the world changes.
+- **mati (off)** — one look from start to end; only the world changes. For the object type: one form;
+  only background, decor and words change.
 - **nyala (on)** — 2–4 stages tied to chapters. Pick the kind the story has: companions join (a band
   forms), the vehicle changes (horse → boat), the look evolves (armour adds up, rank, age), or power grows
   (glow). It may **fall** too: companions leave, the horse is lost, the armour cracks. How the change is
   shown follows creativity (table above). Each stage is a separate render chained from the previous one;
   see `references/art.md`.
+- **object type, nyala** — the object changes form every chapter (a fruit → a bar of chocolate; coals → a
+  kebab). One chained render per chapter, all on the same canvas.
 
-### Style: eight that work for this kind of site
+### Style: nine that work for this kind of site
 
 | Style | Fits | Built |
 |---|---|---|
@@ -103,6 +118,7 @@ A number ("kedalaman 5") is the chapter count. `levels = chapters × 2 + 1`.
 | `ink-wash` | quiet, spiritual, mountains and rivers | – |
 | `pixel` | games, nostalgia, kids | – |
 | `claymation` | children's stories, cheerful brands | – |
+| `collage` | products, food, brands, dreamy subjects; partner of the object type | cokelat (object) |
 
 Each has a file in `references/styles/` with the Codex style block, inks, typefaces, texture, light
 system and motion character. Read only the chosen one. Styles that are pure UI layouts (glass, bento,
@@ -110,7 +126,7 @@ swiss, brutalism) are left out on purpose: this site needs a world to paint.
 
 Never reuse a previous build's palette and typefaces; the style is a family, the acuan makes it new.
 
-## 3. The run (vertical)
+## 3. The run
 
 Roughly 40–70 minutes, most of it Codex rendering in the background. Keep the Mac awake
 (`caffeinate -i -t <seconds> &`) and stop it at the end. Build **locally** unless the user asks to deploy.
@@ -121,13 +137,14 @@ S=~/.claude/skills/webstory/scripts    # the scripts/ folder beside this SKILL.m
 Needs Node 18+ with Playwright and a Chromium (found automatically; `PW_CORE` / `PW_EXE` override),
 ImageMagick, Python 3, Codex CLI signed in, and `wrangler` only for deploying.
 
-1. **Scaffold.** `$S/new_site.sh <project-dir> scroll-v <name>` copies the engine, a page template,
-   the vendored libraries and both worked examples into the project.
-2. **Storyboard in `story.js` first.** Chapters, levels, every beat and aside, the light keyframes, the
-   cast and its stages. If the story is real: follow a named account, check facts on the web when you can,
+1. **Scaffold.** `$S/new_site.sh <project-dir> <scroll-v|object|scroll|poster> <name>` copies the right
+   engine, a page template, the vendored libraries and the worked examples into the project.
+2. **Storyboard in `story.js` first.** Vertical: chapters, levels, every beat and aside, the light keyframes,
+   the cast and its stages. Object: one entry per chapter with its form, background pair, ink and text. If the story is real: follow a named account, check facts on the web when you can,
    otherwise sort them into sure / soften and list / leave out, and put a "catatan soal kebenaran" in the coda.
    If the subject is someone else's character or brand, make an original one in the same genre and say so.
-3. **Order the art** (`references/art.md`): hero, cast stages, one set per chapter. All briefs in
+3. **Order the art** (`references/art.md`): vertical needs a hero, cast stages and one set per chapter;
+   object needs one chained form per chapter (1:1, same framing) and two or three decor cut-outs. All briefs in
    `prompts/`, `order.txt` hero first, then start `$S/render_all.sh` in the background. One queue only:
    two sites rendering at once must share one queue. Look at the first picture before the rest land.
 4. **Theme** (`theme.css` from the style file) and **fonts** (`$S/fetch_fonts.py`).
@@ -156,14 +173,15 @@ decisions at the top of `story.js` or a `storyboard.md`, and the art list ready 
 
 ## Files
 
-- `references/engine.md` — every field of `story.js`, the hooks, and the index.html contract.
-- `references/styles/*.md` — the eight styles.
+- `references/types.md` — the four types: previews for the intake card, how each input reads per type.
+- `references/engine.md` — every field of `story.js` for both engines, the hooks, the index.html contract.
+- `references/styles/*.md` — the nine styles.
 - `references/vertical-world.md` — the vertical world's design rules (road, mist, columns, last frame).
 - `references/one-scroll-world.md` — shared ideas and the horizontal variant.
 - `references/poster-site.md`, `references/study.md` — the poster type and how to measure a reference.
 - `references/art.md` — what to order, how to brief Codex, cut-outs, stage chains, fonts.
 - `references/ship.md` — screenshots, tests, the report, optional Cloudflare deploy.
 - `scripts/` — `new_site.sh`, `render_all.sh`, `render.sh`, `process.sh` (`Q=` sets WebP quality), `fetch_fonts.py`, `shots.cjs`, `sheet.sh`, `smoke.cjs`, `interact.cjs`, `study.cjs`, `scrub.cjs`, `pw.cjs`.
-- `assets/engine/` — `engine.js`, `engine.css`, `index.template.html`, `theme.template.css`.
-- `assets/example-low/`, `assets/example-high/` — Sumbu Merapi and Topeng Jalak, built on the engine.
+- `assets/engine/` — `engine.js` + `engine.css` (vertical), `engine-object.js` + `engine-object.css` (object), `index.template.html`, `theme.template.css`.
+- `assets/example-low/`, `assets/example-high/` — Sumbu Merapi and Topeng Jalak (vertical). `assets/example-object/` — cokelat.
 - `assets/example-scroll-vertical/`, `assets/example-scroll/`, `assets/example-poster/` — the three earlier hand-built sites.
